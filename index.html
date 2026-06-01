@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LABAL — Laboratorio Alcázar | Embellecemos tu salud</title>
+  <meta name="description" content="LABAL Laboratorio Alcázar — Productos de cuidado personal con ingredientes naturales desde 1990. Lociones faciales profesionales a precio accesible." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --labal-fucsia: #B5417A;
+      --labal-rosa: #E8A0C0;
+      --labal-rosa-pale: #F9EEF4;
+      --labal-blanco: #FFFFFF;
+      --labal-crema: #FDF8F5;
+      --labal-gris: #8A8A9A;
+      --labal-verde-sage: #B5C9B0;
+      --labal-tierra: #C8A882;
+      --labal-oscuro: #2C2C3E;
+      --whatsapp: #25D366;
+      --transition: 0.3s ease;
+      --shadow-sm: 0 2px 12px rgba(181,65,122,0.1);
+      --shadow-md: 0 8px 32px rgba(181,65,122,0.15);
+      --shadow-lg: 0 20px 60px rgba(181,65,122,0.2);
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--labal-oscuro);
+      background: var(--labal-blanco);
+      overflow-x: hidden;
+      cursor: none;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== CUSTOM CURSOR ===== */
+    #cursor-dot {
+      width: 8px; height: 8px;
+      background: var(--labal-fucsia);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s;
+    }
+    #cursor-ring {
+      width: 36px; height: 36px;
+      border: 2px solid var(--labal-fucsia);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: all 0.15s ease;
+      opacity: 0.6;
+    }
+    #cursor-ring.hovered { width: 54px; height: 54px; opacity: 0.3; }
+
+    /* ===== SCROLL PROGRESS ===== */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--labal-fucsia), var(--labal-rosa));
+      z-index: 10000;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* ===== NAVBAR ===== */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.4s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(181,65,122,0.08);
+      padding: 14px 5%;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--labal-oscuro);
+      letter-spacing: 0.04em;
+      position: relative;
+      transition: color var(--transition);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--labal-fucsia);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--labal-fucsia); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--whatsapp);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all var(--transition);
+      box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--labal-oscuro);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; right: -100%;
+      width: 75%;
+      max-width: 320px;
+      height: 100vh;
+      background: white;
+      z-index: 999;
+      padding: 80px 40px 40px;
+      flex-direction: column;
+      gap: 32px;
+      transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+    }
+    .mobile-menu.open { right: 0; }
+    .mobile-menu a {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--labal-oscuro);
+      border-bottom: 1px solid var(--labal-rosa-pale);
+      padding-bottom: 16px;
+    }
+    .mobile-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 998;
+    }
+    .mobile-overlay.open { display: block; }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--labal-crema) 0%, var(--labal-rosa-pale) 100%);
+    }
+    .hero-noise {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.03;
+    }
+    .hero-container {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 5% 80px;
+      width: 100%;
+    }
+    .hero-content { z-index: 2; }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(181,65,122,0.08);
+      border: 1px solid rgba(181,65,122,0.2);
+      color: var(--labal-fucsia);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      animation: fadeSlideUp 0.6s ease both;
+    }
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, var(--labal-fucsia) 0%, #C8658F 50%, var(--labal-rosa) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeSlideUp 0.6s ease 0.1s both;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--labal-gris);
+      margin-bottom: 36px;
+      max-width: 480px;
+      animation: fadeSlideUp 0.6s ease 0.2s both;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+      animation: fadeSlideUp 0.6s ease 0.3s both;
+    }
+    .btn-primary {
+      background: var(--labal-fucsia);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      transition: all var(--transition);
+      box-shadow: 0 6px 20px rgba(181,65,122,0.35);
+      border: 2px solid var(--labal-fucsia);
+      cursor: pointer;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(181,65,122,0.45); }
+    .btn-outline {
+      background: transparent;
+      color: var(--labal-fucsia);
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 2px solid var(--labal-fucsia);
+      transition: all var(--transition);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-outline:hover { background: var(--labal-fucsia); color: white; transform: translateY(-3px); }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      animation: fadeSlideUp 0.6s ease 0.4s both;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--labal-fucsia);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--labal-gris);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .hero-image-wrap {
+      position: relative;
+      animation: zoomIn 1.5s ease 0.2s both;
+    }
+    .hero-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      clip-path: ellipse(85% 90% at 55% 50%);
+      border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+    }
+    .float-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--labal-rosa), var(--labal-fucsia));
+      opacity: 0.25;
+      animation: orbit 6s ease-in-out infinite;
+    }
+    .float-circle:nth-child(2) { width: 60px; height: 60px; top: 10%; right: -10%; animation-delay: -2s; }
+    .float-circle:nth-child(3) { width: 40px; height: 40px; bottom: 20%; left: -8%; animation-delay: -4s; }
+    .float-circle:nth-child(4) { width: 25px; height: 25px; top: 55%; right: -5%; animation-delay: -1s; }
+
+    /* ===== SECTION COMMONS ===== */
+    section { padding: 90px 5%; }
+    .section-tag {
+      display: inline-block;
+      color: var(--labal-fucsia);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: var(--labal-oscuro);
+    }
+    .section-sub {
+      color: var(--labal-gris);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 560px;
+    }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-header .section-sub { margin: 0 auto; }
+    .divider-floral {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: center;
+      margin: 16px 0 0;
+    }
+    .divider-floral span { color: var(--labal-fucsia); font-size: 1rem; }
+    .divider-floral::before, .divider-floral::after {
+      content: '';
+      flex: 1;
+      max-width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--labal-rosa));
+    }
+    .divider-floral::after { background: linear-gradient(90deg, var(--labal-rosa), transparent); }
+
+    /* ===== PRODUCTOS ===== */
+    #productos { background: var(--labal-crema); }
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+    .filter-btn {
+      padding: 9px 22px;
+      border-radius: 50px;
+      border: 1.5px solid var(--labal-rosa);
+      background: transparent;
+      color: var(--labal-gris);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: 'Lato', sans-serif;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--labal-fucsia);
+      border-color: var(--labal-fucsia);
+      color: white;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      transition: all 0.35s ease;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--labal-rosa-pale), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .product-card:hover {
+      transform: translateY(-8px) rotate(0.5deg);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--labal-fucsia);
+    }
+    .product-card:hover::before { opacity: 1; }
+    .product-card.hidden { opacity: 0; transform: scale(0.9); pointer-events: none; }
+    .product-svg { width: 90px; height: 120px; margin: 0 auto 16px; transition: transform 0.3s; }
+    .product-card:hover .product-svg { transform: rotate(5deg); }
+    .skin-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--labal-rosa-pale);
+      color: var(--labal-fucsia);
+      margin-bottom: 12px;
+    }
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--labal-oscuro);
+      margin-bottom: 8px;
+    }
+    .product-ingredient {
+      font-size: 0.78rem;
+      color: var(--labal-verde-sage);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .product-desc {
+      font-size: 0.8rem;
+      color: var(--labal-gris);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .product-btn {
+      display: inline-block;
+      padding: 8px 20px;
+      background: linear-gradient(135deg, var(--labal-fucsia), #C8658F);
+      color: white;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: none;
+      font-family: 'Lato', sans-serif;
+    }
+    .product-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(181,65,122,0.3); }
+
+    /* ===== RUTINA ===== */
+    #rutina { background: white; }
+    .rutina-timeline {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .rutina-step {
+      flex: 1;
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      border: 2px solid transparent;
+    }
+    .rutina-step.active, .rutina-step:hover {
+      background: var(--labal-rosa-pale);
+      border-color: var(--labal-fucsia);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+    .rutina-arrow {
+      display: flex;
+      align-items: center;
+      padding-top: 60px;
+      color: var(--labal-rosa);
+      font-size: 1.5rem;
+      animation: arrowPulse 1.5s ease-in-out infinite;
+    }
+    .step-icon { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+    .step-number {
+      display: inline-flex;
+      width: 32px; height: 32px;
+      background: var(--labal-fucsia);
+      color: white;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .step-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--labal-oscuro);
+      margin-bottom: 10px;
+    }
+    .step-product {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--labal-fucsia);
+      margin-bottom: 8px;
+    }
+    .step-desc { font-size: 0.85rem; color: var(--labal-gris); line-height: 1.5; }
+
+    /* ===== NOSOTROS ===== */
+    #nosotros {
+      background: var(--labal-rosa-pale);
+      padding: 90px 5%;
+    }
+    .nosotros-grid {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      gap: 80px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .nosotros-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      clip-path: polygon(15% 0%, 100% 5%, 85% 100%, 0% 95%);
+      border-radius: 30px;
+    }
+    .nosotros-valores {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 36px 0;
+    }
+    .valor-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s;
+    }
+    .valor-item.visible { opacity: 1; transform: translateY(0); }
+    .valor-icon { font-size: 1.5rem; }
+    .valor-text { font-size: 0.85rem; font-weight: 700; color: var(--labal-oscuro); }
+    .nosotros-quote {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.4rem;
+      color: var(--labal-fucsia);
+      line-height: 1.6;
+      margin-top: 24px;
+      padding: 20px 24px;
+      border-left: 3px solid var(--labal-fucsia);
+      background: white;
+      border-radius: 0 14px 14px 0;
+    }
+    .nosotros-quote cite {
+      display: block;
+      font-family: 'Lato', sans-serif;
+      font-style: normal;
+      font-size: 0.8rem;
+      color: var(--labal-gris);
+      margin-top: 8px;
+    }
+
+    /* ===== AUDIENCIAS ===== */
+    #audiencias { background: var(--labal-crema); }
+    .audiencias-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .audiencia-card {
+      background: white;
+      border-radius: 24px;
+      padding: 44px 32px;
+      text-align: center;
+      transition: all 0.35s ease;
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    .audiencia-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--labal-fucsia), var(--labal-rosa));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+      transform-origin: left;
+    }
+    .audiencia-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--labal-rosa);
+    }
+    .audiencia-card:hover::after { transform: scaleX(1); }
+    .audiencia-icon { font-size: 2.8rem; margin-bottom: 20px; display: block; }
+    .audiencia-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--labal-oscuro);
+      margin-bottom: 10px;
+    }
+    .audiencia-sub { font-size: 0.82rem; color: var(--labal-fucsia); font-weight: 700; margin-bottom: 12px; }
+    .audiencia-desc { font-size: 0.85rem; color: var(--labal-gris); font-style: italic; line-height: 1.5; }
+
+    /* ===== RESEÑAS ===== */
+    #resenas { background: white; }
+    .slider-wrap {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .slider-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .review-card {
+      min-width: 100%;
+      padding: 44px 40px;
+      background: var(--labal-crema);
+      border-radius: 24px;
+      text-align: center;
+    }
+    .stars { color: #FFB800; font-size: 1.2rem; margin-bottom: 20px; letter-spacing: 4px; }
+    .review-text {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--labal-oscuro);
+      font-style: italic;
+      margin-bottom: 24px;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .review-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: white;
+    }
+    .review-name { font-weight: 700; font-size: 0.9rem; }
+    .review-location { font-size: 0.78rem; color: var(--labal-gris); }
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 28px;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--labal-rosa);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .dot.active { background: var(--labal-fucsia); width: 24px; border-radius: 4px; }
+
+    /* ===== CTA SECTION ===== */
+    #cta-final {
+      background: linear-gradient(135deg, var(--labal-fucsia) 0%, #C8658F 50%, var(--labal-rosa) 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #cta-final::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    .cta-content { position: relative; z-index: 2; }
+    .cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: white;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .cta-sub { color: rgba(255,255,255,0.85); font-size: 1.05rem; margin-bottom: 40px; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      background: white;
+      color: var(--labal-fucsia);
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .btn-white:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.2); }
+    .btn-white-outline {
+      background: transparent;
+      color: white;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: 2px solid rgba(255,255,255,0.7);
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .btn-white-outline:hover { background: rgba(255,255,255,0.15); transform: translateY(-3px); }
+
+    /* ===== CONTACTO ===== */
+    #contacto { background: var(--labal-crema); }
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      background: white;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      transition: all var(--transition);
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-item:hover { transform: translateX(8px); box-shadow: var(--shadow-md); }
+    .contact-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .contact-label { font-size: 0.75rem; color: var(--labal-gris); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+    .contact-value { font-size: 0.95rem; font-weight: 700; color: var(--labal-oscuro); }
+    .social-btns { display: flex; flex-direction: column; gap: 14px; margin-top: 32px; }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .social-btn-wa { background: #e7faf0; color: var(--whatsapp); }
+    .social-btn-wa:hover { background: var(--whatsapp); color: white; transform: translateY(-2px); }
+    .social-btn-ig { background: #fdf0f8; color: #E1306C; }
+    .social-btn-ig:hover { background: #E1306C; color: white; transform: translateY(-2px); }
+    .social-btn-fb { background: #eef3fb; color: #1877F2; }
+    .social-btn-fb:hover { background: #1877F2; color: white; transform: translateY(-2px); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--labal-oscuro);
+      color: white;
+      padding: 60px 5% 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      max-width: 1100px;
+      margin: 0 auto 40px;
+    }
+    .footer-slogan {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.6rem;
+      color: var(--labal-rosa);
+      margin: 8px 0 16px;
+    }
+    .footer-desc { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .footer-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--labal-rosa); font-weight: 700; margin-bottom: 20px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 0.87rem; color: rgba(255,255,255,0.6); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--labal-rosa); }
+    .footer-socials { display: flex; gap: 12px; margin-top: 8px; }
+    .social-icon {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .social-icon:hover { background: var(--labal-fucsia); transform: translateY(-3px); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+    .footer-tagline { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+
+    /* ===== WHATSAPP FLOAT ===== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 990;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--whatsapp);
+      color: white;
+      padding: 14px 22px 14px 18px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+      transition: all var(--transition);
+    }
+    .whatsapp-float:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 16px 36px rgba(37,211,102,0.5); }
+    .whatsapp-float::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50px;
+      border: 2px solid var(--whatsapp);
+      animation: pulse-ring 2s ease-out infinite;
+    }
+    .wa-icon { width: 22px; height: 22px; flex-shrink: 0; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(1.05); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes orbit {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-20px) rotate(10deg); }
+      66% { transform: translateY(10px) rotate(-5deg); }
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
+    @keyframes arrowPulse {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(6px); }
+    }
+    @keyframes navSlideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.6s ease;
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .slide-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: all 0.7s ease;
+    }
+    .slide-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: all 0.7s ease;
+    }
+    .slide-left.visible, .slide-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .nosotros-grid { grid-template-columns: 1fr; }
+      .nosotros-img { clip-path: none; aspect-ratio: 16/7; border-radius: 24px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid > div:first-child { grid-column: span 2; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+      .hero-container { grid-template-columns: 1fr; padding-top: 100px; gap: 40px; }
+      .hero-image-wrap { order: -1; max-width: 340px; margin: 0 auto; }
+      .hero-stats { gap: 24px; }
+      .rutina-timeline { flex-direction: column; }
+      .rutina-arrow { padding-top: 0; transform: rotate(90deg); align-self: center; }
+      .audiencias-grid { grid-template-columns: 1fr; }
+      .contacto-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-grid > div:first-child { grid-column: span 1; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .whatsapp-float span { display: none; }
+      .whatsapp-float { padding: 16px; border-radius: 50%; }
+      body { cursor: auto; }
+      #cursor-dot, #cursor-ring { display: none; }
+    }
+    @media (max-width: 480px) {
+      .products-grid { grid-template-columns: 1fr; }
+      section { padding: 70px 5%; }
+      .hero-ctas { flex-direction: column; }
+      .btn-primary, .btn-outline { width: 100%; justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- Scroll Progress -->
+<div id="scroll-progress"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#inicio" class="nav-logo">
+    <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M21 4C21 4 12 14 12 22C12 27.52 16.48 32 22 32C27.52 32 32 27.52 32 22C32 14 23 4 21 4Z" fill="#B5417A" opacity="0.2"/>
+      <path d="M21 7C21 7 13 16 13 23C13 28.07 17.03 32 22 32C26.97 32 31 28.07 31 23C31 16 23 7 21 7Z" fill="#B5417A"/>
+      <circle cx="18" cy="20" r="3" fill="white" opacity="0.5"/>
+    </svg>
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:#B5417A;line-height:1;">LABAL</div>
+      <div style="font-size:0.62rem;color:#8A8A9A;letter-spacing:0.12em;text-transform:uppercase;">Laboratorio Alcázar</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#resenas">Reseñas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="https://wa.me/5534646815?text=Hola%2C%20me%20interesa%20conocer%20sus%20productos%20LABAL" class="nav-cta" target="_blank">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Pedir por WhatsApp
+  </a>
+  <div class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#inicio" class="mobile-link">Inicio</a>
+  <a href="#productos" class="mobile-link">Productos</a>
+  <a href="#nosotros" class="mobile-link">Nosotros</a>
+  <a href="#resenas" class="mobile-link">Reseñas</a>
+  <a href="#contacto" class="mobile-link">Contacto</a>
+  <a href="https://wa.me/5534646815?text=Hola%2C%20me%20interesa%20conocer%20sus%20productos%20LABAL" style="background:var(--whatsapp);color:white;padding:14px 24px;border-radius:50px;text-align:center;font-weight:700;margin-top:8px;" target="_blank">📱 WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-noise"></div>
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-tag">✨ Desde 1990 · Ingredientes Naturales</div>
+      <h1 class="hero-h1">Tu piel merece<br>lo mejor de<br>la naturaleza</h1>
+      <p class="hero-sub">Tratamientos faciales profesionales elaborados con extractos botánicos puros. Calidad de laboratorio a precio accesible.</p>
+      <div class="hero-ctas">
+        <a href="#productos" class="btn-primary">Ver Productos</a>
+        <a href="https://wa.me/5534646815?text=Hola%2C%20me%20interesa%20conocer%20sus%20productos%20LABAL" class="btn-outline" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Escríbenos por WhatsApp
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" data-target="35">0</span><span class="stat-number" style="font-size:1.4rem">+</span>
+          <span class="stat-label">años de experiencia</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="8">0</span><span class="stat-number" style="font-size:1.4rem">+</span>
+          <span class="stat-label">líneas de productos</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" style="font-size:2rem">Miles</span>
+          <span class="stat-label">clientes felices</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">natural</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <div class="float-circle"></div>
+      <div class="float-circle"></div>
+      <div class="float-circle"></div>
+      <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=900&q=80" alt="Cuidado de piel natural" class="hero-img" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+  <div class="section-header animate-on-scroll">
+    <span class="section-tag">Nuestras lociones faciales</span>
+    <h2 class="section-title">Línea Facial LABAL</h2>
+    <div class="divider-floral"><span>🌸</span></div>
+    <p class="section-sub" style="margin-top:16px;">Formuladas con ingredientes botánicos seleccionados para cada tipo de piel. Sin parabenos. Sin crueldad.</p>
+  </div>
+  <div class="filter-bar animate-on-scroll">
+    <button class="filter-btn active" data-filter="all">Todos</button>
+    <button class="filter-btn" data-filter="seco">Piel Seca</button>
+    <button class="filter-btn" data-filter="grasa">Piel Grasa</button>
+    <button class="filter-btn" data-filter="mixta">Piel Mixta</button>
+    <button class="filter-btn" data-filter="todo">Todo Tipo</button>
+  </div>
+  <div class="products-grid" id="productsGrid">
+
+    <!-- Loción Limpiadora -->
+    <div class="product-card animate-on-scroll" data-skin="todo">
+      <svg class="product-svg" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="8" width="24" height="12" rx="4" fill="#E8E8F0"/>
+        <rect x="24" y="18" width="32" height="6" rx="3" fill="#D0D0E0"/>
+        <rect x="18" y="24" width="44" height="80" rx="14" fill="white" stroke="#D0D0E0" stroke-width="1.5"/>
+        <rect x="22" y="30" width="36" height="68" rx="11" fill="#F0F4FF"/>
+        <text x="40" y="68" text-anchor="middle" font-size="7" fill="#8A8A9A" font-family="Lato">LOCIÓN</text>
+        <text x="40" y="78" text-anchor="middle" font-size="6" fill="#8A8A9A" font-family="Lato">LIMPIADORA</text>
+        <circle cx="40" cy="50" r="12" fill="white" opacity="0.7"/>
+        <path d="M34 50C36 46 44 46 46 50C44 54 36 54 34 50Z" fill="#B5417A" opacity="0.4"/>
+      </svg>
+      <span class="skin-badge">Todo tipo</span>
+      <h3 class="product-name">Loción Limpiadora</h3>
+      <div class="product-ingredient">🌿 Aloe vera · Pepino</div>
+      <p class="product-desc">Retira impurezas y sebo sin jabón. Deja la piel limpia y fresca.</p>
+      <a href="https://wa.me/5534646815?text=Hola%2C%20me%20interesa%20la%20Loci%C3%B3n%20Limpiadora%20LABAL" class="product-btn" target="_blank">Pedir este producto</a>
+    </div>
+
+    <!-- Loción Refrescante -->
+    <div class="product-card animate-on-scroll" data-skin="seco mixta">
+      <svg class="product-svg" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="8" width="24" height="12" rx="4" fill="#C8E6C9"/>
+        <rect x="24" y="18" width="32" height="6" rx="3" fill="#A5D6A7"/>
+        <rect x="18" y="24" width="44" height="80" rx="14" fill="white" stroke="#A5D6A7" stroke-width="1.5"/>
+        <rect x="22" y="30" width="36" height="68" rx="11" fill="#F1F8E9"/>
+        <text x="40" y="64" text-anchor="middle" font-size="7" fill="#558B2F" font-family="Lato">LOCIÓN</text>
+        <text x="40" y="74" text-anchor="middle" font-size="5.5" fill="#558B2F" font-family="Lato">REFRESCANTE</text>
+        <ellipse cx="40" cy="48" rx="12" ry="10" fill="#DCEDC8" opacity="0.8"/>
+      </svg>
+      <span class="skin-badge">Seco · Normal · Mixto</span>
+      <h3 class="product-name">Loción Refrescante</h3>
+      <div class="product-ingredient">🌿 Menta · Limón</div>
+      <p class="product-desc">Tonifica y refresca la piel. Sensación de frescura duradera.</p>
+      <a href="https://wa.me/5534646815?text=Hola%2C%20me%20interesa%20la%20Loci%C3%B3n%20Refrescante%20LABAL" class="product-btn" target="_blank">Pedir este producto</a>
+    </div>
+
+    <!-- Loción Astringente -->
+    <div class="product-card animate-on-scroll" data-skin="grasa mixta">
+      <svg class="product-svg" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="8" width="24" height="12" rx="4" fill="#BCAAA4"/>
+        <rect x="24" y="18" width="32" height="6" rx="3" fill="#A1887F"/>
+        <rect x="18" y="24" width="44" height="80" rx="14" fill="white" stroke="#BCAAA4" stroke-width="1.5"/>
+        <rect x="22" y="30" width="36" height="68" rx="11" fill="#FFF8E1"/>
+        <text x="40" y="64" text-anchor="middle" font-size="7" fill="#795548" font-family="Lato">LOCIÓN</text>
+        <text x="40" y="74" text-anchor="middle" font-size="5.5" fill="#795548" font-family="Lato">ASTRINGENTE</text>
+        <ellipse cx="40" cy="48" rx="11" ry="9" fill="#D7CCC8" opacity="0.7"/>
+      </svg>
+      <span class="skin-badge">Mixto · Graso · Acné</span>
+      <h3 class="product-name">Loción Astringente</h3>
+      <div class="product-ingredient">🌿 Hamamélis · Salicílico</div>
+      <p class="product-desc">Cierra poros, controla el sebo y combate el acné eficazmente.</p>
+      <a href="https://wa.me/5534646815?text=Hola%2C%20me%20interesa%20la%20Loci%C3%B3n%20Astringente%20LABAL" class="product-btn" target="_blank">Pedir este producto</a>
+    </div>
+
+    <!-- Loción Humectante -->
+    <div class="product-card animate-on-scroll" data-skin="mixta">
+      <svg class="product-svg" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="8" width="24" height="12" rx="4" fill="#F48FB1"/>
+        <rect x="24" y="18" width="32" height="6" rx="3" fill="#F06292"/>
+        <rect x="18" y="24" width="44" height="80" rx="14" fill="white" stroke="#F48FB1" stroke-width="1.5"/>
+        <rect x="22" y="30" width="36" height="68" rx="11" fill="#FCE4EC"/>
+        <text x="40" y="64" text-anchor="middle" font-size="7" fill="#B5417A" font-family="Lato">LOCIÓN</text>
+        <text x="40" y="74" text-anchor="middle" font-size="5.5" fill="#B5417A" font-family="Lato">HUMECTANTE</text>
+        <ellipse cx="40" cy="48" rx="11" ry="9" fill="#F8BBD0" opacity="0.8"/>
+      </svg>
+      <span class="skin-badge">Normal · Mixto</span>
+      <h3 class="product-name">Loción Humectante</h3>
+      <div class="product-ingredient">🌿 Rosa mosqueta · Vitamina E</div>
+      <p class="product-desc">Hidratación profunda que restaura la barrera natural de la piel.</p>
+      <a href="https://wa.me/5534646815?text=Hola%2C%20me%20interesa%20la%20Loci%C3%B3n%20Humectante%20LABAL" class="product-btn" target="_blank">Pedir este producto</a>
+    </div>
+
+    <!-- Loción Tónica -->
+    <div class="product-card animate-on-scroll" data-skin="mixta">
+      <svg class="product-svg" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="8" width="24" height="12" rx="4" fill="#80CBC4"/>
+        <rect x="24" y="18" width="32" height="6" rx="3" fill="#4DB6AC"/>
+        <rect x="18" y="24" width="44" height="80" rx="14" fill="white" stroke="#80CBC4" stroke-width="1.5"/>
+        <rect x="22" y="30" width="36" height="68" rx="11" fill="#E0F2F1"/>
+        <text x="40" y="68" text-anchor="middle" font-size="7" fill="#00796B" font-family="Lato">LOCIÓN</text>
+        <text x="40" y="78" text-anchor="middle" font-size="7" fill="#00796B" font-family="Lato">TÓNICA</text>
+        <ellipse cx="40" cy="50" rx="11" ry="9" fill="#B2DFDB" opacity="0.8"/>
+      </svg>
+      <span class="skin-badge">Normal · Mixto</span>
+      <h3 class="product-name">Loción Tónica</h3>
+      <div class="product-ingredient">🌿 Té verde · Caléndula</div>
+      <p class="product-desc">Equilibra el pH y prepara la piel para mejor absorción de tratamientos.</p>
+      <a href="https://wa.me/5534646815?text=Hola%2C%20me%20interesa%20la%20Loci%C3%B3n%20T%C3%B3nica%20LABAL" class="product-btn" target="_blank">Pedir este producto</a>
+    </div>
+
+    <!-- Agua de Rosas -->
+    <div class="product-card animate-on-scroll" data-skin="seco mixta">
+      <svg class="product-svg" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="8" width="24" height="12" rx="4" fill="#F8BBD0"/>
+        <rect x="24" y="18" width="32" height="6" rx="3" fill="#F48FB1"/>
+        <rect x="18" y="24" width="44" height="80" rx="14" fill="white" stroke="#F8BBD0" stroke-width="1.5"/>
+        <rect x="22" y="30" width="36" height="68" rx="11" fill="#FFF0F5"/>
+        <text x="40" y="64" text-anchor="middle" font-size="7" fill="#C2185B" font-family="Lato">AGUA DE</text>
+        <text x="40" y="74" text-anchor="middle" font-size="7" fill="#C2185B" font-family="Lato">ROSAS</text>
+        <path d="M40 44C40 44 36 40 36 44C36 46 38 48 40 48C42 48 44 46 44 44C44 40 40 44 40 44Z" fill="#F48FB1" opacity="0.6"/>
+        <path d="M40 44C40 44 36 42 38 46C39 47 40 48 40 48C40 48 41 47 42 46C44 42 40 44 40 44Z" fill="#E91E63" opacity="0.4"/>
+      </svg>
+      <span class="skin-badge">Seco · Normal · Mixto</span>
+      <h3 class="product-name">Agua de Rosas</h3>
+      <div class="product-ingredient">🌹 Rosa damascena pura</div>
+      <p class="product-desc">Calma, hidrata y da luminosidad. Aroma delicioso de rosa natural.</p>
+      <a href="https://wa.me/5534646815?text=Hola%2C%20me%20interesa%20el%20Agua%20de%20Rosas%20LABAL" class="product-btn" target="_blank">Pedir este producto</a>
+    </div>
+
+    <!-- Agua de Hamamélis -->
+    <div class="product-card animate-on-scroll" data-skin="grasa mixta">
+      <svg class="product-svg" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="8" width="24" height="12" rx="4" fill="#80DEEA"/>
+        <rect x="24" y="18" width="32" height="6" rx="3" fill="#26C6DA"/>
+        <rect x="18" y="24" width="44" height="80" rx="14" fill="white" stroke="#80DEEA" stroke-width="1.5"/>
+        <rect x="22" y="30" width="36" height="68" rx="11" fill="#E0F7FA"/>
+        <text x="40" y="61" text-anchor="middle" font-size="6.5" fill="#00838F" font-family="Lato">AGUA DE</text>
+        <text x="40" y="71" text-anchor="middle" font-size="5.5" fill="#00838F" font-family="Lato">HAMAMÉLIS</text>
+        <ellipse cx="40" cy="48" rx="10" ry="8" fill="#B2EBF2" opacity="0.8"/>
+      </svg>
+      <span class="skin-badge">Graso · Mixto</span>
+      <h3 class="product-name">Agua de Hamamélis</h3>
+      <div class="product-ingredient">🌿 Hamamélis virginiana</div>
+      <p class="product-desc">Astringente natural que minimiza poros y regula el sebo de forma suave.</p>
+      <a href="https://wa.me/5534646815?text=Hola%2C%20me%20interesa%20el%20Agua%20de%20Hamam%C3%A9lis%20LABAL" class="product-btn" target="_blank">Pedir este producto</a>
+    </div>
+
+    <!-- Crema Limpiadora -->
+    <div class="product-card animate-on-scroll" data-skin="todo">
+      <svg class="product-svg" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="22" y="55" width="36" height="52" rx="10" fill="#F5E6D3" stroke="#C8A882" stroke-width="1.5"/>
+        <rect x="26" y="59" width="28" height="44" rx="7" fill="#FFF8F2"/>
+        <ellipse cx="40" cy="55" rx="18" ry="8" fill="#E8D5BE" stroke="#C8A882" stroke-width="1.5"/>
+        <ellipse cx="40" cy="55" rx="14" ry="5" fill="#F5E6D3"/>
+        <text x="40" y="78" text-anchor="middle" font-size="5.5" fill="#8D6E63" font-family="Lato">CREMA</text>
+        <text x="40" y="87" text-anchor="middle" font-size="5" fill="#8D6E63" font-family="Lato">LIMPIADORA</text>
+        <text x="40" y="96" text-anchor="middle" font-size="4.5" fill="#8D6E63" font-family="Lato">EXFOLIANTE</text>
+      </svg>
+      <span class="skin-badge">Todo tipo</span>
+      <h3 class="product-name">Crema Limpiadora y Exfoliante</h3>
+      <div class="product-ingredient">🌾 Avena · Jojoba</div>
+      <p class="product-desc">Limpia profundo y exfolia suavemente. Piel radiante desde el primer uso.</p>
+      <a href="https://wa.me/5534646815?text=Hola%2C%20me%20interesa%20la%20Crema%20Limpiadora%20y%20Exfoliante%20LABAL" class="product-btn" target="_blank">Pedir este producto</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- RUTINA -->
+<section id="rutina">
+  <div class="section-header animate-on-scroll">
+    <span class="section-tag">Educación</span>
+    <h2 class="section-title">Tu rutina de 3 pasos</h2>
+    <div class="divider-floral"><span>💧</span></div>
+    <p class="section-sub" style="margin-top:16px;">Un protocolo simple y efectivo para mantener tu piel radiante todos los días.</p>
+  </div>
+  <div class="rutina-timeline animate-on-scroll">
+    <div class="rutina-step active">
+      <span class="step-icon">🧴</span>
+      <div class="step-number">1</div>
+      <h3 class="step-title">Limpia</h3>
+      <div class="step-product">Loción Limpiadora</div>
+      <p class="step-desc">Retira impurezas, maquillaje y exceso de sebo sin agredir tu piel. Sin jabón.</p>
+    </div>
+    <div class="rutina-arrow">→</div>
+    <div class="rutina-step">
+      <span class="step-icon">💧</span>
+      <div class="step-number">2</div>
+      <h3 class="step-title">Tonifica</h3>
+      <div class="step-product">Loción según tu cutis</div>
+      <p class="step-desc">Cierra poros, equilibra el pH y prepara tu piel para absorber mejor los nutrientes.</p>
+    </div>
+    <div class="rutina-arrow">→</div>
+    <div class="rutina-step">
+      <span class="step-icon">✨</span>
+      <div class="step-number">3</div>
+      <h3 class="step-title">Hidrata</h3>
+      <div class="step-product">Loción Humectante o de Rosas</div>
+      <p class="step-desc">Sella la hidratación y forma una capa protectora natural durante todo el día.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="nosotros-grid">
+    <div class="slide-left">
+      <span class="section-tag">Nuestra historia</span>
+      <h2 class="section-title">Profesionales en el cuidado de la piel desde 1990</h2>
+      <p style="color:var(--labal-gris);line-height:1.8;margin-bottom:16px;">En LABAL Laboratorio Alcázar llevamos más de 35 años comprometidos con tu belleza y bienestar. Elaboramos productos de alta calidad con ingredientes naturales cuidadosamente seleccionados, manteniendo precios accesibles para que el cuidado profesional llegue a todos.</p>
+      <p style="color:var(--labal-gris);line-height:1.8;margin-bottom:32px;">Nuestras líneas <strong style="color:var(--labal-fucsia);">LABAL</strong> y <strong style="color:var(--labal-fucsia);">VULCANIA</strong> son ideales para estéticas, institutos de belleza, barberías, spa y para quienes quieren mantener su rutina de cuidado desde casa.</p>
+      <div class="nosotros-valores">
+        <div class="valor-item" style="transition-delay:0.1s">
+          <span class="valor-icon">🌿</span>
+          <span class="valor-text">Natural</span>
+        </div>
+        <div class="valor-item" style="transition-delay:0.2s">
+          <span class="valor-icon">🔬</span>
+          <span class="valor-text">Calidad</span>
+        </div>
+        <div class="valor-item" style="transition-delay:0.3s">
+          <span class="valor-icon">💛</span>
+          <span class="valor-text">Accesible</span>
+        </div>
+        <div class="valor-item" style="transition-delay:0.4s">
+          <span class="valor-icon">♻️</span>
+          <span class="valor-text">Responsable</span>
+        </div>
+      </div>
+      <blockquote class="nosotros-quote">
+        "La bondad es como la nieve, embellece todo lo que cubre."
+        <cite>— Khalil Gibran</cite>
+      </blockquote>
+    </div>
+    <div class="slide-right">
+      <img src="https://images.unsplash.com/photo-1614859324967-ff1a37e8218f?w=800&q=80" alt="Laboratorio natural LABAL" class="nosotros-img" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCIAS -->
+<section id="audiencias">
+  <div class="section-header animate-on-scroll">
+    <span class="section-tag">¿Para quién es LABAL?</span>
+    <h2 class="section-title">Hecho para todos, perfecto para ti</h2>
+    <div class="divider-floral"><span>🌺</span></div>
+  </div>
+  <div class="audiencias-grid">
+    <div class="audiencia-card animate-on-scroll">
+      <span class="audiencia-icon">✂️</span>
+      <h3 class="audiencia-title">Profesionales de la Belleza</h3>
+      <div class="audiencia-sub">Estéticas · Barberías · Spa · Institutos</div>
+      <p class="audiencia-desc">"Productos de laboratorio al alcance de tu negocio"</p>
+    </div>
+    <div class="audiencia-card animate-on-scroll" style="transition-delay:0.15s">
+      <span class="audiencia-icon">💆‍♀️</span>
+      <h3 class="audiencia-title">Cuidado Personal</h3>
+      <div class="audiencia-sub">Uso diario en casa</div>
+      <p class="audiencia-desc">"Una rutina profesional sin salir de casa"</p>
+    </div>
+    <div class="audiencia-card animate-on-scroll" style="transition-delay:0.3s">
+      <span class="audiencia-icon">🤝</span>
+      <h3 class="audiencia-title">Distribuidores y Revendedores</h3>
+      <div class="audiencia-sub">Precios accesibles al mayoreo</div>
+      <p class="audiencia-desc">"Crezcamos juntos"</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESEÑAS -->
+<section id="resenas" style="background:white;">
+  <div class="section-header animate-on-scroll">
+    <span class="section-tag">Testimonios</span>
+    <h2 class="section-title">Lo que dicen nuestras clientas</h2>
+    <div class="divider-floral"><span>⭐</span></div>
+  </div>
+  <div class="slider-wrap animate-on-scroll">
+    <div class="slider-track" id="sliderTrack">
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"La loción Agua de Rosas cambió mi rutina por completo. Mi piel quedó hidratada y con un aroma delicioso. ¡La recomiendo a todas!"</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#B5417A,#E8A0C0);">MG</div>
+          <div>
+            <div class="review-name">María G.</div>
+            <div class="review-location">Ciudad de México</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Llevo usando la Loción Astringente 6 meses. El acné mejoró notablemente y mis poros se ven mucho más pequeños. ¡Increíble!"</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#E8A0C0,#B5C9B0);">FR</div>
+          <div>
+            <div class="review-name">Fernanda R.</div>
+            <div class="review-location">Guadalajara</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"En mi estética usamos los productos LABAL con todas nuestras clientas. Calidad profesional a un precio increíble. Nuestros clientes lo notan."</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#C8A882,#B5417A);">SB</div>
+          <div>
+            <div class="review-name">Salón Belleza Única</div>
+            <div class="review-location">CDMX</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"La Crema Limpiadora y Exfoliante es suavísima y no irrita. La uso dos veces por semana y noto una diferencia real en mi piel."</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#B5C9B0,#B5417A);">CM</div>
+          <div>
+            <div class="review-name">Claudia M.</div>
+            <div class="review-location">Monterrey</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Pedí por WhatsApp y me atendieron al momento. Los productos llegaron rápido y bien empacados. Sin duda volvré a pedir. ¡Gracias LABAL!"</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#E8A0C0,#C8A882);">AL</div>
+          <div>
+            <div class="review-name">Ana L.</div>
+            <div class="review-location">Estado de México</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <div class="cta-content animate-on-scroll">
+    <h2 class="cta-title">¿Lista para comenzar<br>tu rutina natural?</h2>
+    <p class="cta-sub">Escríbenos y te asesoramos sin costo · Enviamos a toda la República</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/5534646815?text=Hola%2C%20me%20interesa%20conocer%20sus%20productos%20LABAL%20y%20quisiera%20asesor%C3%ADa" class="btn-white" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Escribir por WhatsApp
+      </a>
+      <a href="https://instagram.com/laboratorio_alcazar" class="btn-white-outline" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Ver en Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-header animate-on-scroll">
+    <span class="section-tag">Contáctanos</span>
+    <h2 class="section-title">Estamos para atenderte</h2>
+    <div class="divider-floral"><span>📱</span></div>
+  </div>
+  <div class="contacto-grid">
+    <div class="slide-left">
+      <a href="https://wa.me/5534646815" class="contact-item" target="_blank">
+        <div class="contact-icon" style="background:#e7faf0;">📱</div>
+        <div>
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-value">(55) 3464-6815</div>
+        </div>
+      </a>
+      <div class="contact-item" style="cursor:default;">
+        <div class="contact-icon" style="background:#f0f4ff;">📞</div>
+        <div>
+          <div class="contact-label">Teléfono</div>
+          <div class="contact-value">(59) 7977-5444</div>
+        </div>
+      </div>
+      <a href="https://instagram.com/laboratorio_alcazar" class="contact-item" target="_blank">
+        <div class="contact-icon" style="background:#fdf0f8;">📷</div>
+        <div>
+          <div class="contact-label">Instagram</div>
+          <div class="contact-value">@laboratorio_alcazar</div>
+        </div>
+      </a>
+      <a href="https://facebook.com/LABALLaboratorioAlcazar" class="contact-item" target="_blank">
+        <div class="contact-icon" style="background:#eef3fb;">👍</div>
+        <div>
+          <div class="contact-label">Facebook</div>
+          <div class="contact-value">LABAL Laboratorio Alcázar</div>
+        </div>
+      </a>
+    </div>
+    <div class="slide-right">
+      <p style="color:var(--labal-gris);line-height:1.8;margin-bottom:28px;font-size:0.95rem;">¿Tienes dudas sobre qué producto es ideal para tu tipo de piel? Escríbenos y te asesoramos sin costo. Respondemos todos los días.</p>
+      <div class="social-btns">
+        <a href="https://wa.me/5534646815?text=Hola%2C%20me%20interesa%20conocer%20sus%20productos%20LABAL" class="social-btn social-btn-wa" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chatear por WhatsApp
+        </a>
+        <a href="https://instagram.com/laboratorio_alcazar" class="social-btn social-btn-ig" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          Ver en Instagram
+        </a>
+        <a href="https://facebook.com/LABALLaboratorioAlcazar" class="social-btn social-btn-fb" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Ver en Facebook
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+        <svg width="36" height="36" viewBox="0 0 42 42" fill="none"><path d="M21 7C21 7 13 16 13 23C13 28.07 17.03 32 22 32C26.97 32 31 28.07 31 23C31 16 23 7 21 7Z" fill="#B5417A"/><circle cx="18" cy="20" r="3" fill="white" opacity="0.5"/></svg>
+        <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:white;">LABAL</div>
+      </div>
+      <div class="footer-slogan">Embellecemos tu salud</div>
+      <p class="footer-desc">Laboratorio Alcázar · Desde 1990 · Productos de cuidado personal con ingredientes naturales para profesionales y uso en casa.</p>
+    </div>
+    <div>
+      <div class="footer-title">Navegación</div>
+      <ul class="footer-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#resenas">Reseñas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Síguenos</div>
+      <div class="footer-socials">
+        <a href="https://instagram.com/laboratorio_alcazar" class="social-icon" target="_blank" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://facebook.com/LABALLaboratorioAlcazar" class="social-icon" target="_blank" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://wa.me/5534646815" class="social-icon" target="_blank" aria-label="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 LABAL Laboratorio Alcázar · Todos los derechos reservados</span>
+    <span class="footer-tagline">Hecho en México con ingredientes naturales 🌿</span>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/5534646815?text=Hola%2C%20me%20interesa%20conocer%20sus%20productos%20LABAL" class="whatsapp-float" target="_blank" title="Chatea con nosotros">
+  <svg class="wa-icon" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span>¿Necesitas ayuda?</span>
+</a>
+
+<script>
+  // ===== CUSTOM CURSOR =====
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a, button, .product-card, .rutina-step, .audiencia-card, .filter-btn').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
+  });
+
+  // ===== SCROLL PROGRESS =====
+  const progressBar = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', () => {
+    const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    progressBar.style.width = pct + '%';
+  }, { passive: true });
+
+  // ===== NAVBAR =====
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // ===== HAMBURGER =====
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const overlay = document.getElementById('mobile-overlay');
+  function closeMenu() {
+    hamburger.classList.remove('active');
+    mobileMenu.classList.remove('open');
+    overlay.classList.remove('open');
+  }
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    mobileMenu.classList.toggle('open');
+    overlay.classList.toggle('open');
+  });
+  overlay.addEventListener('click', closeMenu);
+  document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeMenu));
+
+  // ===== INTERSECTION OBSERVER =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target.classList.contains('valor-item')) {
+          entry.target.classList.add('visible');
+        }
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.animate-on-scroll, .slide-left, .slide-right, .valor-item').forEach(el => observer.observe(el));
+
+  // ===== COUNTER ANIMATION =====
+  const counters = document.querySelectorAll('[data-target]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        let count = 0;
+        const inc = target / 40;
+        const timer = setInterval(() => {
+          count += inc;
+          if (count >= target) { el.textContent = target; clearInterval(timer); }
+          else el.textContent = Math.floor(count);
+        }, 40);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+
+  // ===== PRODUCT FILTERS =====
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const productCards = document.querySelectorAll('.product-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      productCards.forEach(card => {
+        const skins = card.dataset.skin || '';
+        if (filter === 'all' || skins.includes(filter)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // ===== RUTINA STEPS =====
+  document.querySelectorAll('.rutina-step').forEach(step => {
+    step.addEventListener('click', () => {
+      document.querySelectorAll('.rutina-step').forEach(s => s.classList.remove('active'));
+      step.classList.add('active');
+    });
+  });
+
+  // ===== SLIDER =====
+  const track = document.getElementById('sliderTrack');
+  const dotsContainer = document.getElementById('sliderDots');
+  const slides = track.children.length;
+  let current = 0;
+  for (let i = 0; i < slides; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  }
+  function goTo(n) {
+    current = n;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+  let autoplay = setInterval(() => goTo((current + 1) % slides), 4000);
+  track.parentElement.addEventListener('mouseenter', () => clearInterval(autoplay));
+  track.parentElement.addEventListener('mouseleave', () => { autoplay = setInterval(() => goTo((current + 1) % slides), 4000); });
+
+  // ===== PARALLAX =====
+  const heroSection = document.getElementById('inicio');
+  const heroImg = heroSection ? heroSection.querySelector('.hero-img') : null;
+  if (heroImg) {
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      if (scrolled < window.innerHeight * 1.5) {
+        heroImg.style.transform = `translateY(${scrolled * 0.15}px)`;
+      }
+    }, { passive: true });
+  }
+
+  // ===== NAVBAR ANIMATION ON LOAD =====
+  navbar.style.animation = 'navSlideDown 0.4s ease both';
+</script>
+</body>
+</html>
